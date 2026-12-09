@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}مسابقه پایتون{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("contest-theme") || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">{{ contest.title if contest and contest.exists else "مسابقه پایتون و الگوریتم" }}</a>
+      <nav class="nav">
+        {% if user %}
+          {% if user.is_admin %}
+            <a href="/admin" class="{% if request.url.path.startswith('/admin') %}active{% endif %}">پنل ادمین</a>
+            <a href="/submissions">ارسال‌ها</a>
+            <a href="/scoreboard">جدول امتیازات</a>
+          {% else %}
+            <a href="/problems" class="{% if request.url.path.startswith('/problems') %}active{% endif %}">سوالات</a>
+            <a href="/submissions" class="{% if request.url.path.startswith('/submissions') %}active{% endif %}">ارسال‌ها</a>
+            <a href="/scoreboard" class="{% if request.url.path.startswith('/scoreboard') %}active{% endif %}">جدول امتیازات</a>
+          {% endif %}
+          <span class="user-chip">{{ user.display_name }}</span>
+          {% if contest and contest.exists %}
+            {% if contest.running %}
+              <span id="contest-timer" class="timer" data-seconds="{{ contest.seconds_left }}" data-state="running">--:--:--</span>
+            {% elif contest.paused %}
+              <span class="timer paused">توقف {{ '%02d:%02d:%02d' % (contest.seconds_left // 3600, (contest.seconds_left % 3600) // 60, contest.seconds_left % 60) }}</span>
+            {% elif contest.ended %}
+              <span class="timer ended">پایان مسابقه</span>
+            {% else %}
+              <span class="timer idle">در انتظار شروع</span>
+            {% endif %}
+          {% endif %}
+          <button type="button" class="btn secondary theme-toggle" id="theme-toggle" aria-label="تغییر تم">دارک</button>
+          <form class="inline" method="post" action="/logout">
+            <button class="btn secondary" type="submit">خروج</button>
+          </form>
+        {% else %}
+          <button type="button" class="btn secondary theme-toggle" id="theme-toggle" aria-label="تغییر تم">دارک</button>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}خطا {{ status_code }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page-title">خطا {{ status_code }}</h1>
+  <p>{{ message }}</p>
+  <a class="btn" href="/">بازگشت</a>
+</div>
+{% endblock %}

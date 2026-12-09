@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}سوال جدید{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page-title">ایجاد سوال</h1>
+  {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+  <form method="post" class="form-grid">
+    <div class="split-2">
+      <label>اسلاگ
+        <input type="text" name="slug" required value="{{ form.slug if form is defined else '' }}" />
+      </label>
+      <label>عنوان
+        <input type="text" name="title" required value="{{ form.title if form is defined else '' }}" />
+      </label>
+    </div>
+    <div class="split-2">
+      <label>امتیاز
+        <input type="number" name="score" min="1" value="{{ form.score if form is defined else 100 }}" />
+      </label>
+      <label>ترتیب
+        <input type="number" name="order" value="{{ form.order if form is defined else 0 }}" />
+      </label>
+    </div>
+    <div class="split-2">
+      <label>محدودیت زمان (ms)
+        <input type="number" name="time_limit_ms" min="100" value="{{ form.time_limit_ms if form is defined else 2000 }}" />
+      </label>
+      <label style="align-content:end;">
+        <span><input type="checkbox" name="is_visible" value="1" {% if form is not defined or form.is_visible %}checked{% endif %} /> نمایش برای دانش‌آموزان</span>
+      </label>
+    </div>
+    <label>صورت سوال (Markdown)
+      <textarea class="statement" name="statement_md" required>{{ form.statement_md if form is defined else '' }}</textarea>
+    </label>
+    <div class="admin-actions">
+      <button class="btn" type="submit">ایجاد</button>
+      <a class="btn secondary" href="/admin">انصراف</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

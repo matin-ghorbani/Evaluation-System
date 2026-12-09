@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}سوالات{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page-title">سوالات</h1>
+  {% if contest.paused %}
+    <div class="alert warn">مسابقه موقتاً متوقف شده است. ارسال فعلاً ممکن نیست.</div>
+  {% elif not contest.can_submit and not contest.ended %}
+    <div class="alert info">مسابقه هنوز توسط ادمین شروع نشده است.</div>
+  {% elif contest.ended %}
+    <div class="alert warn">مسابقه به پایان رسیده است. می‌توانید سوالات را ببینید ولی ارسال جدید ممکن نیست.</div>
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>عنوان</th>
+          <th>امتیاز سوال</th>
+          <th>بهترین نمره شما</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in problems %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><a href="/problems/{{ p.id }}">{{ p.title }}</a></td>
+          <td><span class="badge score">{{ p.score }}</span></td>
+          <td>
+            {% set best = best_scores.get(p.id, 0) %}
+            {% if best >= p.score %}
+              <span class="badge ok">{{ best }}</span>
+            {% elif best > 0 %}
+              <span class="badge warn">{{ best }}</span>
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+          <td><a class="btn secondary" href="/problems/{{ p.id }}">مشاهده</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="muted">سوالی تعریف نشده است.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

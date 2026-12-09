@@ -1,0 +1,9 @@
+.vscode
+.idea
+.venv/
+__pycache__/
+*.pyc
+contest.db
+*.db
+.pytest_cache/
+smoke_test.py

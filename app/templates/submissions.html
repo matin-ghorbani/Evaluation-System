@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}ارسال‌ها{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page-title">ارسال‌ها</h1>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          {% if user.is_admin %}<th>کاربر</th>{% endif %}
+          <th>سوال</th>
+          <th>وضعیت</th>
+          <th>نمره</th>
+          <th>زمان</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in submissions %}
+        <tr>
+          <td>{{ s.id }}</td>
+          {% if user.is_admin %}<td>{{ s.user.display_name }}</td>{% endif %}
+          <td>{{ s.problem.title }}</td>
+          <td>
+            {% if s.status == 'پذیرفته شد' %}
+              <span class="badge ok">{{ s.status }}</span>
+            {% elif s.status == 'نمره جزئی' %}
+              <span class="badge warn">{{ s.status }}</span>
+            {% else %}
+              <span class="badge bad">{{ s.status }}</span>
+            {% endif %}
+          </td>
+          <td>{{ s.score }} / {{ s.problem.score }}</td>
+          <td>{{ s.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td><a href="/submissions/{{ s.id }}">جزئیات</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="muted">ارسالی وجود ندارد.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

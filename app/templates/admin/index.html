@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}پنل ادمین{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page-title">کنترل تایمر مسابقه</h1>
+  <div class="meta-row">
+    <span class="badge {% if contest.running %}ok{% elif contest.paused %}warn{% elif contest.ended %}bad{% else %}score{% endif %}">
+      وضعیت: {{ contest.status_label }}
+    </span>
+    <span class="badge score">مدت کل: {{ contest.duration_minutes }} دقیقه</span>
+    <span class="badge">باقی‌مانده: {{ '%02d:%02d:%02d' % (contest.seconds_left // 3600, (contest.seconds_left % 3600) // 60, contest.seconds_left % 60) }}</span>
+    <span class="badge warn">فریز جدول: {{ contest.freeze_minutes }} دقیقه آخر</span>
+  </div>
+  <p class="muted">مسابقه با بالا آمدن سرویس شروع نمی‌شود. برای شروع حتماً دکمه زیر را بزنید. با هر بار ریستارت سرویس، تایمر به حالت انتظار برمی‌گردد.</p>
+  <div class="admin-actions">
+    {% if contest.status in ['idle', 'paused', 'ended'] %}
+      <form class="inline" method="post" action="/admin/contest/start">
+        <button class="btn" type="submit">{% if contest.paused %}ادامه{% elif contest.ended %}شروع مجدد{% else %}شروع مسابقه{% endif %}</button>
+      </form>
+    {% endif %}
+    {% if contest.running %}
+      <form class="inline" method="post" action="/admin/contest/pause">
+        <button class="btn danger" type="submit">توقف تایمر</button>
+      </form>
+    {% endif %}
+    <form class="inline" method="post" action="/admin/contest/reset" onsubmit="return confirm('تایمر به حالت اولیه برگردد؟');">
+      <button class="btn secondary" type="submit">ریست تایمر</button>
+    </form>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1rem;">
+  <div class="meta-row" style="justify-content: space-between;">
+    <h1 class="page-title" style="margin:0;">مدیریت سوالات</h1>
+    <a class="btn" href="/admin/problems/new">سوال جدید</a>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ترتیب</th>
+          <th>عنوان</th>
+          <th>اسلاگ</th>
+          <th>امتیاز</th>
+          <th>وضعیت</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in problems %}
+        <tr>
+          <td>{{ p.order }}</td>
+          <td>{{ p.title }}</td>
+          <td><code>{{ p.slug }}</code></td>
+          <td>{{ p.score }}</td>
+          <td>{% if p.is_visible %}<span class="badge ok">فعال</span>{% else %}<span class="badge bad">مخفی</span>{% endif %}</td>
+          <td class="admin-actions">
+            <a class="btn secondary" href="/admin/problems/{{ p.id }}">ویرایش</a>
+            <form class="inline" method="post" action="/admin/problems/{{ p.id }}/delete" onsubmit="return confirm('حذف شود؟');">
+              <button class="btn danger" type="submit">حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="muted">سوالی وجود ندارد.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

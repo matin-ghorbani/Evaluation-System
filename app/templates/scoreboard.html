@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}جدول امتیازات{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page-title">جدول امتیازات</h1>
+
+  {% if frozen_for_viewer %}
+    <div class="alert info">
+      جدول امتیازات در ۱۵ دقیقه آخر مسابقه مخفی است و بعد از پایان مسابقه دوباره نمایش داده می‌شود.
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>رتبه</th>
+            <th>نام</th>
+            {% for p in problems %}
+              <th title="{{ p.title }}">س{{ loop.index }}</th>
+            {% endfor %}
+            <th>مجموع</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in board %}
+          <tr>
+            <td>{{ row.rank }}</td>
+            <td>{{ row.user.display_name }}</td>
+            {% for p in problems %}
+              <td>
+                {% set sc = row.scores.get(p.id, 0) %}
+                {% if sc %}{{ sc }}{% else %}<span class="muted">—</span>{% endif %}
+              </td>
+            {% endfor %}
+            <td><strong>{{ row.total }}</strong></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="{{ 3 + problems|length }}" class="muted">هنوز امتیازی ثبت نشده است.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}جزئیات ارسال #{{ submission.id }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="meta-row">
+    <a class="btn secondary" href="/submissions">بازگشت</a>
+    <span class="badge">سوال: {{ submission.problem.title }}</span>
+    <span class="badge score">نمره: {{ submission.score }} / {{ submission.problem.score }}</span>
+    <span class="badge {% if submission.status == 'پذیرفته شد' %}ok{% elif submission.status == 'نمره جزئی' %}warn{% else %}bad{% endif %}">
+      {{ submission.status }}
+    </span>
+  </div>
+
+  <h1 class="page-title">نتیجه داوری</h1>
+
+  <div class="detail-block">
+    {% for item in details %}
+      {% if item.type == 'header' %}
+        <div class="alert success">{{ item.text }}</div>
+      {% elif item.type == 'info' %}
+        <div class="alert info">{{ item.text }}</div>
+      {% elif item.type == 'test' %}
+        <div class="judge-line">
+          <strong>تست {{ item.index }}</strong>
+          <span class="badge {% if item.status == 'پذیرفته شد' %}ok{% else %}bad{% endif %}">{{ item.status }}</span>
+        </div>
+        {% if item.message %}
+          <pre>{{ item.message }}</pre>
+        {% endif %}
+      {% endif %}
+    {% else %}
+      <p class="muted">جزئیاتی ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+
+  <h2>کد ارسال‌شده</h2>
+  <pre class="code-block">{{ submission.code }}</pre>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ problem.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="meta-row">
+    <a class="btn secondary" href="/problems">بازگشت به لیست</a>
+    <span class="badge score">امتیاز: {{ problem.score }}</span>
+    <span class="badge">محدودیت زمان: {{ problem.time_limit_ms }}ms</span>
+    <span class="badge {% if best_score >= problem.score %}ok{% elif best_score > 0 %}warn{% else %}{% endif %}">
+      بهترین نمره شما: {{ best_score }}
+    </span>
+  </div>
+
+  <h1 class="page-title">{{ problem.title }}</h1>
+
+  {% if error %}
+    <div class="alert error">{{ error }}</div>
+  {% endif %}
+  {% if success %}
+    <div class="alert success">{{ success }}</div>
+  {% endif %}
+
+  <div class="statement">
+    {{ statement_html | safe }}
+  </div>
+
+  {% if problem.samples %}
+    <h2>نمونه ورودی و خروجی</h2>
+    {% for s in problem.samples %}
+      <div class="sample">
+        <h4>نمونه {{ loop.index }} — ورودی</h4>
+        <pre>{{ s.input_text }}</pre>
+        <h4>خروجی</h4>
+        <pre>{{ s.output_text }}</pre>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <h2>ارسال پاسخ</h2>
+  {% if contest.ended %}
+    <div class="alert error">زمان مسابقه تمام شده است.</div>
+  {% elif contest.paused %}
+    <div class="alert warn">مسابقه موقتاً متوقف شده است. ارسال فعلاً ممکن نیست.</div>
+  {% elif not contest.can_submit %}
+    <div class="alert info">مسابقه هنوز توسط ادمین شروع نشده است.</div>
+  {% else %}
+    <form method="post" action="/problems/{{ problem.id }}/submit" class="form-grid">
+      <label>
+        کد پایتون
+        <textarea name="code" placeholder="کد پایتون خود را اینجا بنویسید..." required>{{ code_value or '' }}</textarea>
+      </label>
+      <button class="btn" type="submit">ارسال و داوری</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

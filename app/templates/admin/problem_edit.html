@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}ویرایش {{ problem.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page-title">ویرایش سوال</h1>
+  {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+  {% if request.query_params.get('saved') %}<div class="alert success">ذخیره شد.</div>{% endif %}
+
+  <form method="post" action="/admin/problems/{{ problem.id }}" class="form-grid">
+    <div class="split-2">
+      <label>اسلاگ
+        <input type="text" name="slug" required value="{{ problem.slug }}" />
+      </label>
+      <label>عنوان
+        <input type="text" name="title" required value="{{ problem.title }}" />
+      </label>
+    </div>
+    <div class="split-2">
+      <label>امتیاز
+        <input type="number" name="score" min="1" value="{{ problem.score }}" />
+      </label>
+      <label>ترتیب
+        <input type="number" name="order" value="{{ problem.order }}" />
+      </label>
+    </div>
+    <div class="split-2">
+      <label>محدودیت زمان (ms)
+        <input type="number" name="time_limit_ms" min="100" value="{{ problem.time_limit_ms }}" />
+      </label>
+      <label style="align-content:end;">
+        <span><input type="checkbox" name="is_visible" value="1" {% if problem.is_visible %}checked{% endif %} /> نمایش برای دانش‌آموزان</span>
+      </label>
+    </div>
+    <label>صورت سوال (Markdown)
+      <textarea class="statement" name="statement_md" required>{{ problem.statement_md }}</textarea>
+    </label>
+    <div class="admin-actions">
+      <button class="btn" type="submit">ذخیره تغییرات</button>
+      <a class="btn secondary" href="/admin">بازگشت</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="margin-top:1rem;">
+  <h2>نمونه‌های عمومی</h2>
+  {% for s in problem.samples %}
+    <div class="sample">
+      <div class="meta-row" style="justify-content:space-between;">
+        <strong>نمونه {{ loop.index }}</strong>
+        <form method="post" action="/admin/samples/{{ s.id }}/delete" onsubmit="return confirm('حذف نمونه؟');">
+          <button class="btn danger" type="submit">حذف</button>
+        </form>
+      </div>
+      <h4>ورودی</h4>
+      <pre>{{ s.input_text }}</pre>
+      <h4>خروجی</h4>
+      <pre>{{ s.output_text }}</pre>
+    </div>
+  {% else %}
+    <p class="muted">نمونه‌ای ثبت نشده است.</p>
+  {% endfor %}
+
+  <h3>افزودن نمونه</h3>
+  <form method="post" action="/admin/problems/{{ problem.id }}/samples" class="form-grid">
+    <div class="split-2">
+      <label>ورودی
+        <textarea name="input_text" required></textarea>
+      </label>
+      <label>خروجی
+        <textarea name="output_text" required></textarea>
+      </label>
+    </div>
+    <button class="btn" type="submit">افزودن نمونه</button>
+  </form>
+</div>
+
+<div class="card" style="margin-top:1rem;">
+  <h2>تست‌کیس‌های مخفی ({{ problem.test_cases|length }})</h2>
+  {% for t in problem.test_cases %}
+    <div class="sample">
+      <div class="meta-row" style="justify-content:space-between;">
+        <strong>تست {{ loop.index }}</strong>
+        <form method="post" action="/admin/tests/{{ t.id }}/delete" onsubmit="return confirm('حذف تست؟');">
+          <button class="btn danger" type="submit">حذف</button>
+        </form>
+      </div>
+      <h4>ورودی</h4>
+      <pre>{{ t.input_text }}</pre>
+      <h4>خروجی</h4>
+      <pre>{{ t.output_text }}</pre>
+    </div>
+  {% else %}
+    <p class="muted">تستی ثبت نشده است.</p>
+  {% endfor %}
+
+  <h3>افزودن تست مخفی</h3>
+  <form method="post" action="/admin/problems/{{ problem.id }}/tests" class="form-grid">
+    <div class="split-2">
+      <label>ورودی
+        <textarea name="input_text" required></textarea>
+      </label>
+      <label>خروجی
+        <textarea name="output_text" required></textarea>
+      </label>
+    </div>
+    <button class="btn" type="submit">افزودن تست</button>
+  </form>
+</div>
+{% endblock %}
