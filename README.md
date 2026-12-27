@@ -1,16 +1,16 @@
-# سیستم مسابقه پایتون و الگوریتم
+# Python & Algorithm Contest System
 
-سیستم لوکال مسابقه شبیه Quera با FastAPI، Jinja2 و SQLite.
+A local contest system similar to Quera, built with FastAPI, Jinja2, and SQLite.
 
-## امکانات
-- ورود دانش‌آموز با نام کاربری و رمز عبور
-- ۷ سوال از آسان تا متوسط با امتیازهای متفاوت
-- داوری سمت سرور با چند تست‌کیس و نمره جزئی
-- بخش ارسال‌ها و جزئیات تست‌به‌تست فارسی
-- جدول امتیازات با مخفی‌سازی در ۱۵ دقیقه آخر
-- پنل ادمین برای مدیریت سوالات، نمونه‌ها و تست‌ها
+## Features
+- Student login with username and password
+- 7 problems from easy to medium with different point values
+- Server-side judging with multiple test cases and partial scoring
+- Submissions section with per-test-case details in Persian
+- Scoreboard with hiding during the last 15 minutes
+- Admin panel for managing problems, samples, and tests
 
-## نصب و اجرا
+## Installation and Running
 
 ```bash
 cd contest
@@ -24,25 +24,33 @@ python seed.py
 uvicorn app.main:app --reload
 ```
 
-سپس باز کنید: http://127.0.0.1:8000
+Then open: http://127.0.0.1:8000
 
-## حساب‌های نمونه
-| نقش | نام کاربری | رمز |
+## Sample Accounts
+| Role | Username | Password |
 |---|---|---|
-| ادمین | `admin` | `admin123` |
-| دانش‌آموز | `student1` | `pass123` |
-| دانش‌آموز | `student2` | `pass123` |
-| دانش‌آموز | `student3` | `pass123` |
+| Admin | `admin` | `admin123` |
+| Student | `student1` | `pass123` |
+| Student | `student2` | `pass123` |
+| Student | `student3` | `pass123` |
 
-## قوانین نمره
-- هر تست قبول‌شده سهم مساوی از امتیاز سوال را می‌دهد
-- فقط **بهترین ارسال** هر سوال در مجموع امتیازات شمرده می‌شود
-- جریمه زمانی وجود ندارد
+## Scoring Rules
+- Each passed test case awards an equal share of the problem's points
+- Only the **best submission** per problem counts toward the total score
+- There is no time penalty
 
-## زمان مسابقه
-- مدت پیش‌فرض: ۹۰ دقیقه
-- مسابقه با بالا آمدن سرویس شروع نمی‌شود؛ ادمین باید از `/admin` دکمه **شروع مسابقه** را بزند
-- ادمین می‌تواند تایمر را **توقف** یا **ریست** کند
-- با هر بار بستن و اجرای دوباره سرویس، تایمر به حالت «در انتظار شروع» ریست می‌شود
-- جدول امتیازات در ۱۵ دقیقه آخر برای دانش‌آموزان مخفی می‌شود
-- با اجرای مجدد `python seed.py` دیتابیس از نو ساخته می‌شود
+## Contest Timing
+- Default duration: 90 minutes
+- The contest does not start when the service boots; the admin must press the **Start Contest** button on `/admin`
+- The admin can **pause** or **reset** the timer
+- Every time the service is stopped and restarted, the timer resets to "waiting to start"
+- The scoreboard is hidden from students during the last 15 minutes
+- Running `python seed.py` again rebuilds the database from scratch
+
+## Screenshots
+<table>
+  <tr>
+    <td><img src="./images/Screenshot1.png" alt="Screenshot1" width="400"></td>
+    <td><img src="./images/Screenshot2.png" alt="Screenshot2" width="400"></td>
+  </tr>
+</table>
